@@ -3,7 +3,7 @@ import { cn } from '@/lib/utils';
 import { Reveal } from '@/components/shared/Reveal';
 
 interface EyebrowProps {
-  /** Two-digit section number, shown in Mission Control. */
+  /** Two-digit section number, shown in the dark style. */
   code?: string;
   children: ReactNode;
   className?: string;

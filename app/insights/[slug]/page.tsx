@@ -53,7 +53,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         secondary:
           meta.topic === 'IT support'
             ? { label: 'IT support', href: '/services/it-support' }
-            : { label: 'AI agents and automation', href: '/services/ai-agents-automation' },
+            : { label: 'AI implementation and support', href: '/services/ai-implementation-support' },
       }
     : {
         label: 'Where do you stand?',

@@ -1,14 +1,13 @@
 import type { Metadata } from 'next';
-import { Agents } from '@/components/sections/Agents';
 import { Approach } from '@/components/sections/Approach';
-import { Build } from '@/components/sections/Build';
 import { Contact } from '@/components/sections/Contact';
 import { Hero } from '@/components/sections/Hero';
 import { Holding } from '@/components/shared/Holding';
-import { ITSupport } from '@/components/sections/ITSupport';
+import { Implementation } from '@/components/sections/Implementation';
 import { Reviews } from '@/components/sections/Reviews';
 import { Security } from '@/components/sections/Security';
 import { Services } from '@/components/sections/Services';
+import { Support } from '@/components/sections/Support';
 import { isHolding } from '@/lib/holding';
 import { SHARE_BASE } from '@/lib/seo';
 
@@ -30,10 +29,9 @@ export default function Home() {
     <>
       <Hero />
       <Services />
-      <Agents />
-      <ITSupport />
       <Security />
-      <Build />
+      <Implementation />
+      <Support />
       <Approach />
       <Reviews />
       <Contact />

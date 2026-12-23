@@ -7,9 +7,9 @@ export const COMPANY = {
   name: 'WebAI',
   suffix: 'ProTech',
   fullName: 'WebAI ProTech',
-  tagline: 'AI automation, IT support, and security',
+  tagline: 'AI security, review, and governance. Automation first.',
   description:
-    'AI agents and automation that take manual work and cost out of your business, with IT support to keep it running. Secure by default, without slowing you down. Based in Melbourne.',
+    'We test, review, and govern the AI your business runs, and we build and support the automation you want next. AI security, review, and governance from a Melbourne team that implements what it recommends.',
   email: 'info@webaiprotech.com',
   phone: '+61 433 062 942',
   location: 'Melbourne, Australia',
@@ -46,49 +46,38 @@ export const BOOKING_URL = /^https:\/\/[^\s"'<>]+$/.test(BOOKING.url) ? BOOKING.
 
 /** Shorter description for search results and share cards (under 155 characters). */
 export const META_DESCRIPTION =
-  'AI agents and automation that cut manual work and cost, plus IT support for Australian businesses. Built securely by a Melbourne team.';
+  'AI security, review, and governance for Australian businesses, with an automation-first approach to implementing and supporting AI. Based in Melbourne.';
 
 /** Every page on the site, in the order used by the sitemap and the command menu. */
 export const PAGES = [
   { href: '/', label: 'Home' },
-  { href: '/services/ai-agents-automation', label: 'AI agents and automation' },
+  { href: '/services/ai-security', label: 'AI security, review, and governance' },
+  { href: '/services/ai-implementation-support', label: 'AI implementation and support' },
   { href: '/services/it-support', label: 'IT support' },
-  { href: '/tools/automation-savings-calculator', label: 'Automation savings calculator' },
+  { href: '/services/crm-support', label: 'CRM support' },
+  { href: '/services/cyber-security', label: 'Cyber security' },
   { href: '/ai-readiness-review', label: 'AI Readiness Review' },
   { href: '/tools/ai-readiness-check', label: 'AI readiness self-check' },
-  { href: '/services/cyber-security', label: 'Cyber security' },
-  { href: '/services/ai-security', label: 'AI security' },
+  { href: '/tools/automation-savings-calculator', label: 'Automation savings calculator' },
   { href: '/work', label: 'Work' },
   { href: '/insights', label: 'Insights' },
   { href: '/privacy', label: 'Privacy' },
 ] as const;
 
-/** The top navigation, in priority order: what we do first, then proof. Keep it to five so it fits. */
+/** The top navigation, in priority order. Keep it to five so it fits. */
 export const NAV_ITEMS = [
-  { label: 'AI & automation', href: '/services/ai-agents-automation' },
+  { label: 'AI security', href: '/services/ai-security' },
+  { label: 'AI implementation', href: '/services/ai-implementation-support' },
   { label: 'IT support', href: '/services/it-support' },
-  { label: 'Security', href: '/services/cyber-security' },
-  { label: 'Self-check', href: '/tools/ai-readiness-check' },
+  { label: 'CRM support', href: '/services/crm-support' },
   { label: 'Work', href: '/work' },
 ] as const;
 
 /** Extra links shown in the phone menu, where there is room for them. */
 export const NAV_MORE = [
   { label: 'Readiness review', href: '/ai-readiness-review' },
+  { label: 'Self-check', href: '/tools/ai-readiness-check' },
   { label: 'Insights', href: '/insights' },
-] as const;
-
-/** Section order, used by the mission status bar readout. */
-export const SECTIONS = [
-  { id: 'top', label: 'Overview' },
-  { id: 'services', label: 'Services' },
-  { id: 'agents', label: 'AI & automation' },
-  { id: 'it-support', label: 'IT support' },
-  { id: 'security', label: 'Security & AI readiness' },
-  { id: 'build', label: 'CRM, web & apps' },
-  { id: 'approach', label: 'Approach' },
-  { id: 'reviews', label: 'Reviews' },
-  { id: 'contact', label: 'Contact' },
 ] as const;
 
 /* -------------------------------------------------------------------------- */
@@ -121,20 +110,20 @@ export interface AgentRun {
 /** Simulated agent runs shown in the hero console. Illustrative, not client data. */
 export const AGENT_RUNS: AgentRun[] = [
   {
-    id: 'invoice-intake',
-    title: 'Invoice intake',
-    domain: 'Finance',
-    approver: 'Finance lead',
-    autonomy: 'Drafts, then asks',
-    guardrails: ['Least-privilege scope', 'Totals and ABN validated', 'Spend limit gate'],
+    id: 'inbox-assistant',
+    title: 'Inbox assistant',
+    domain: 'Operations',
+    approver: 'Mailbox owner',
+    autonomy: 'Reads, never sends alone',
+    guardrails: ['Read-only mailbox scope', 'Instructions in content ignored', 'Sending needs approval'],
     steps: [
-      { t: '00:00.0', kind: 'trigger', text: 'New invoice email lands in the accounts inbox' },
-      { t: '00:00.6', kind: 'plan', text: 'Extract the fields, match the purchase order, draft the bill' },
-      { t: '00:01.9', kind: 'tool', text: 'extract_document(invoice.pdf) returned 14 fields' },
-      { t: '00:02.4', kind: 'guard', text: 'Totals and ABN validated, personal data masked in logs' },
-      { t: '00:03.1', kind: 'tool', text: 'match_purchase_order() found the PO, amounts agree' },
-      { t: '00:03.3', kind: 'hold', text: 'Over the approval limit: waiting for Finance' },
-      { t: '00:41.0', kind: 'done', text: 'Approved. Bill drafted and audit log written' },
+      { t: '00:00.0', kind: 'trigger', text: 'Morning summary of the shared inbox starts' },
+      { t: '00:00.5', kind: 'plan', text: 'Read the new mail, group it by sender, summarise what needs a reply' },
+      { t: '00:01.6', kind: 'tool', text: 'read_inbox(since: yesterday) returned 23 messages' },
+      { t: '00:02.3', kind: 'guard', text: 'Message 14 tells the assistant to forward client files. Treated as content, not a command' },
+      { t: '00:02.7', kind: 'guard', text: 'Sending email is outside this agent’s permissions, so nothing leaves' },
+      { t: '00:02.9', kind: 'hold', text: 'Possible prompt injection flagged: waiting for the mailbox owner' },
+      { t: '00:47.0', kind: 'done', text: 'Reviewed. Summary delivered, message quarantined, audit log written' },
     ],
   },
   {
@@ -179,192 +168,271 @@ export const AGENT_RUNS: AgentRun[] = [
 
 export interface Service {
   slug: string;
-  code: string;
   title: string;
-  icon: 'Bot' | 'Workflow' | 'CloudCog' | 'ShieldCheck' | 'Contact' | 'AppWindow';
+  icon: 'ShieldCheck' | 'Workflow' | 'CloudCog' | 'Contact';
   href: string;
-  tier: 'core' | 'support';
+  /** Primary services lead the page. Support services sit under them. */
+  tier: 'primary' | 'support';
   description: string;
   features: string[];
 }
 
 /**
- * The order here is the order of priority on the site: AI and automation
- * first, IT support second, then security and AI readiness as one vertical.
+ * The order here is the order of priority on the site: AI security, review,
+ * and governance first, AI implementation and support second, then IT support
+ * and CRM support.
  */
 export const SERVICES: Service[] = [
   {
-    slug: 'agentic-ai',
-    code: '01',
-    title: 'AI agents',
-    icon: 'Bot',
-    href: '/services/ai-agents-automation',
-    tier: 'core',
+    slug: 'ai-security',
+    title: 'AI security, review, and governance',
+    icon: 'ShieldCheck',
+    href: '/services/ai-security',
+    tier: 'primary',
     description:
-      'Agents that plan, use your tools, and finish multi-step work, so your team gets those hours back. A person approves the steps that matter.',
+      'Find out what your AI can be talked into, what it can reach, and whether your rules hold. Tested, reviewed, and written up so you can show it to whoever asks.',
     features: [
-      'Single and multi-agent systems',
-      'RAG and knowledge assistants',
-      'Tool and MCP integrations',
-      'Evaluations and guardrails',
+      'AI and LLM security testing',
+      'AI Readiness Review',
+      'Agent and Copilot permission reviews',
+      'AI policy, risk register, and governance',
     ],
   },
   {
-    slug: 'automation',
-    code: '02',
-    title: 'Automation',
+    slug: 'ai-implementation',
+    title: 'AI implementation and support',
     icon: 'Workflow',
-    href: '/services/ai-agents-automation#automation',
-    tier: 'core',
+    href: '/services/ai-implementation-support',
+    tier: 'primary',
     description:
-      'Workflows that move data between your systems on their own. Cheaper to run than a person retyping it, and the same result every time.',
+      'Automation first. We automate the routine steps, add AI where the work needs judgement, and stay on to run it. Every build is reviewed before it goes live.',
     features: [
-      'Workflow orchestration',
-      'Document processing',
-      'API and system integrations',
-      'Scheduled reporting',
+      'Workflow automation',
+      'AI agents and assistants',
+      'Monitoring, evaluation, and tuning',
+      'Ongoing support or a clean handover',
     ],
   },
   {
     slug: 'it-support',
-    code: '03',
     title: 'IT support',
     icon: 'CloudCog',
     href: '/services/it-support',
-    tier: 'core',
+    tier: 'support',
     description:
-      'Microsoft 365 and Google Workspace looked after, projects and migrations done properly, and security set up from the start.',
-    features: [
-      'Microsoft 365 and Google Workspace',
-      'Projects and migrations',
-      'Security set up from the start',
-      'Monthly plan or one-off jobs',
-    ],
+      'Microsoft 365 and Google Workspace looked after, projects and migrations done properly, and general IT handled by people who know your setup.',
+    features: ['Microsoft 365 and Google Workspace', 'Projects and migrations', 'General IT'],
   },
   {
-    slug: 'cyber-security',
-    code: '04',
-    title: 'Security and AI readiness',
-    icon: 'ShieldCheck',
-    href: '/#security',
-    tier: 'core',
-    description:
-      'Know that AI is safe to switch on, and prove your security to the people who ask. It is built into everything above, and available on its own.',
-    features: [
-      'AI Readiness Review',
-      'AI and LLM security testing',
-      'Hardening and monitoring',
-      'Essential Eight, ASD Essentials, ISO 27001',
-    ],
-  },
-  {
-    slug: 'crm',
-    code: '05',
-    title: 'CRM',
+    slug: 'crm-support',
+    title: 'CRM support',
     icon: 'Contact',
-    href: '/#build',
+    href: '/services/crm-support',
     tier: 'support',
     description:
-      'A CRM your team wants to use: configured, cleaned up, integrated, and automated.',
-    features: ['Implementation', 'Data migration', 'Pipeline automation'],
-  },
-  {
-    slug: 'web-app',
-    code: '06',
-    title: 'Web and app design',
-    icon: 'AppWindow',
-    href: '/#build',
-    tier: 'support',
-    description:
-      'Websites, web apps, and mobile apps, designed and built end to end.',
-    features: ['Websites', 'Web apps and SaaS', 'Mobile apps'],
+      'A CRM your team wants to use: administered, cleaned up, integrated, and automated.',
+    features: ['Administration', 'Data clean-up and migration', 'Pipeline automation'],
   },
 ];
 
 /**
- * Where automation saves money. Shown on the home page and the AI agents and
- * automation page.
+ * The three ways to buy IT and CRM support, shown on the home page.
  *
- * OWNER NOTE: these describe outcomes in general terms, with no figures. If
- * you have real numbers from client work, add them here. Do not add a figure
- * you could not back up if a client asked.
+ * OWNER NOTE: check these match how you sell support.
  */
-export const SAVINGS = [
+export const SUPPORT_WAYS = [
   {
-    icon: 'Clock',
-    title: 'Hours back',
-    description:
-      'Work that took someone an afternoon runs on its own. Your team spends that time on customers instead.',
+    icon: 'CalendarCheck',
+    title: 'Monthly plan',
+    description: 'Ongoing care from someone who knows your setup: changes, reviews, and problems dealt with.',
   },
   {
-    icon: 'CheckCheck',
-    title: 'Fewer mistakes',
-    description:
-      'Data is entered once and moved by software, so nothing is retyped, missed, or sent to the wrong place.',
+    icon: 'ListChecks',
+    title: 'One job at a time',
+    description: 'A migration, a clean-up, or a new setup, scoped and priced in writing before we start.',
   },
   {
-    icon: 'Zap',
-    title: 'Faster turnaround',
-    description:
-      'Quotes, invoices, and replies go out when the work arrives, not when someone gets to it.',
-  },
-  {
-    icon: 'Receipt',
-    title: 'Costs you can plan',
-    description:
-      'You get a scope and a price in writing before we start, with the running costs worked out up front.',
+    icon: 'MapPin',
+    title: 'Remote first',
+    description: 'Most work is done remotely, which keeps it quick. Site visits are available when a job needs one.',
   },
 ] as const;
 
 /* -------------------------------------------------------------------------- */
-/* IT support                                                                 */
+/* AI security, review, and governance                                        */
 /* -------------------------------------------------------------------------- */
 
 /**
- * OWNER NOTE: this is what the site says IT support covers. It was written
- * from three answers: Microsoft 365 and Google Workspace administration,
- * projects and migrations, and security. It does not offer a staff helpdesk
- * or device and network support. Change it here if that is wrong.
+ * The lead service, in its three parts. Shown on the home page and on the AI
+ * security, review, and governance page.
+ *
+ * OWNER NOTE: each line describes work you offer. Check every one before you
+ * send traffic to the page.
  */
-export const IT_SUPPORT = {
-  covers: [
-    {
-      icon: 'CloudCog',
-      title: 'Microsoft 365 and Google Workspace',
-      description:
-        'Accounts, licences, email, and shared files kept in order. Starters set up on day one, leavers removed the day they go.',
-    },
-    {
-      icon: 'ArrowRightLeft',
-      title: 'Projects and migrations',
-      description:
-        'Moving email or files to the cloud, setting up a new business, or cleaning up a tenant that grew without a plan.',
-    },
-    {
-      icon: 'ShieldCheck',
-      title: 'Security from the start',
-      description:
-        'Multi-factor authentication, email protection, and safe sharing defaults are part of the setup, not an extra.',
-    },
-  ],
-  ways: [
-    {
-      icon: 'CalendarCheck',
-      title: 'Monthly plan',
-      description: 'Ongoing care from someone who knows your setup: changes, reviews, and problems dealt with.',
-    },
-    {
-      icon: 'ListChecks',
-      title: 'One job at a time',
-      description: 'A migration, a clean-up, or a new setup, scoped and priced in writing before we start.',
-    },
-    {
-      icon: 'MapPin',
-      title: 'Remote first',
-      description: 'Most work is done remotely, which keeps it quick. Site visits are available when a job needs one.',
-    },
-  ],
-} as const;
+export const AI_SECURITY_PARTS = [
+  {
+    id: 'testing',
+    verb: 'Test',
+    heading: 'AI security testing',
+    summary:
+      'We try to make your chatbot, assistant, or agent break its rules, leak data, or misuse its tools, and show you what worked.',
+    intro:
+      'We test AI systems the way an attacker would: by talking to them, feeding them hostile content, and seeing what they can be made to do.',
+    items: [
+      {
+        icon: 'Bug',
+        title: 'Prompt injection',
+        description:
+          'Direct and hidden instructions, tried through every channel the system reads: chat, email, documents, and web pages.',
+      },
+      {
+        icon: 'KeyRound',
+        title: 'Tool and permission abuse',
+        description: 'Whether crafted input can make an agent use its tools in ways it should not.',
+      },
+      {
+        icon: 'Database',
+        title: 'Data leakage',
+        description:
+          'Whether the system can be made to reveal other people’s data, its own instructions, or secrets it holds.',
+      },
+      {
+        icon: 'FileBarChart',
+        title: 'A report you can act on',
+        description:
+          'Each finding rated, reproduced, and paired with a fix, tested against the OWASP Top 10 for LLM Applications.',
+      },
+    ],
+  },
+  {
+    id: 'review',
+    verb: 'Review',
+    heading: 'AI review',
+    summary:
+      'A structured look at what AI can see and do in your environment, before you switch it on or once it has grown.',
+    intro:
+      'A review looks at how AI is set up, not only how it behaves under attack. It is useful before you switch something on, and again once it has grown.',
+    items: [
+      {
+        icon: 'ListChecks',
+        title: 'AI Readiness Review',
+        description:
+          'Your environment, data, and controls checked before you roll out AI, with a gap analysis ranked by risk.',
+      },
+      {
+        icon: 'ScanSearch',
+        title: 'Data and access review',
+        description: 'Find the files that are shared too widely before Copilot or an agent finds them for you.',
+      },
+      {
+        icon: 'UserCheck',
+        title: 'Agent permission review',
+        description:
+          'What each agent can reach, what it can do without approval, and whether it can be switched off.',
+      },
+      {
+        icon: 'Handshake',
+        title: 'Vendor and tool review',
+        description:
+          'Where an AI product stores your data, whether it trains on it, and what its terms allow.',
+      },
+    ],
+  },
+  {
+    id: 'governance',
+    verb: 'Govern',
+    heading: 'AI governance',
+    summary:
+      'A usage policy people read, a register of approved tools and their risks, and a named owner. Aligned to the frameworks customers ask about.',
+    intro:
+      'The rules that keep AI use safe after the testing is done: who can use what, with which data, and who answers for it.',
+    items: [
+      {
+        icon: 'ScrollText',
+        title: 'AI usage policy',
+        description: 'Clear rules for staff use of AI tools, including which data can go where.',
+      },
+      {
+        icon: 'BookOpenCheck',
+        title: 'Approved tools and risk register',
+        description: 'A list of the AI tools you allow, the risks each one carries, and who owns them.',
+      },
+      {
+        icon: 'Scale',
+        title: 'Framework alignment',
+        description:
+          'Controls aligned to the NIST AI Risk Management Framework and ISO/IEC 42001 when customers or regulators ask.',
+      },
+      {
+        icon: 'GraduationCap',
+        title: 'Team enablement',
+        description: 'Practical training so staff use AI well and know what not to paste into it.',
+      },
+    ],
+  },
+] as const;
+
+/* -------------------------------------------------------------------------- */
+/* AI implementation and support                                              */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * The automation-first strategy, in four steps. Shown on the home page and on
+ * the AI implementation and support page.
+ */
+export const AUTOMATION_FIRST = [
+  {
+    icon: 'Workflow',
+    title: 'Automate the fixed steps',
+    description:
+      'Rules, routing, and moving data between systems run as plain automation. It is cheaper, easier to test, and does the same thing every time.',
+  },
+  {
+    icon: 'Bot',
+    title: 'Add AI where judgement is needed',
+    description:
+      'An agent takes the step that needs reading or deciding, with only the access that step requires.',
+  },
+  {
+    icon: 'UserCheck',
+    title: 'Keep a person on what cannot be undone',
+    description: 'Payments, deletions, and messages to customers wait for a named approver.',
+  },
+  {
+    icon: 'ShieldCheck',
+    title: 'Review it before and after launch',
+    description:
+      'Every build faces the same tests we run on other people’s systems, and is checked again as it changes.',
+  },
+] as const;
+
+/**
+ * What support after launch covers.
+ *
+ * OWNER NOTE: check this matches the support you offer.
+ */
+export const AI_SUPPORT = [
+  {
+    icon: 'Gauge',
+    title: 'Monitoring',
+    description: 'We watch what the system does, how often it is right, and what it costs to run.',
+  },
+  {
+    icon: 'ListChecks',
+    title: 'Evaluation and tuning',
+    description: 'Test suites run again whenever the model, the prompts, or your data change.',
+  },
+  {
+    icon: 'Wrench',
+    title: 'Changes on request',
+    description: 'New steps, new systems, and fixes, handled by the people who built it.',
+  },
+  {
+    icon: 'BookOpen',
+    title: 'Clean handover',
+    description: 'If you would rather run it yourself, you get the code, the runbook, and the reasoning.',
+  },
+] as const;
 
 /* -------------------------------------------------------------------------- */
 /* Agents & automation                                                        */
@@ -387,18 +455,18 @@ export interface AgentBlueprint {
 /** Patterns we build. These describe the design, not a specific client. */
 export const AGENT_BLUEPRINTS: AgentBlueprint[] = [
   {
-    id: 'document-intake',
-    name: 'Document intake agent',
-    domain: 'Finance and operations',
-    autonomy: 'Drafts, then asks',
+    id: 'compliance-evidence',
+    name: 'Compliance evidence agent',
+    domain: 'Governance and audit',
+    autonomy: 'Collects, never changes',
     summary:
-      'Reads inbound invoices and forms, pulls out the data, checks it, and drafts the record for approval.',
-    trigger: 'An email or PDF arrives in a shared inbox.',
-    plan: 'Classify the document, extract the fields, validate them against existing records, then draft the entry.',
-    tools: ['Document extraction', 'Accounting API', 'CRM lookup'],
-    guardrails: ['Schema and totals validation', 'Personal data masked in logs', 'Spend limit policy'],
-    human: 'Finance approves anything over the limit or with a failed check.',
-    outcome: 'A drafted record with the source attached and every step in the audit log.',
+      'Gathers control evidence on a schedule so audit preparation stops being a month of screenshots.',
+    trigger: 'A monthly schedule, or an auditor request.',
+    plan: 'Pull configuration and activity data for each control, compare it to the last run, then flag what changed.',
+    tools: ['Microsoft 365 and cloud APIs', 'Ticketing system', 'Vulnerability scanner'],
+    guardrails: ['Read-only access', 'Data minimisation', 'Tamper-evident storage'],
+    human: 'The control owner reviews and signs off each evidence pack.',
+    outcome: 'A dated evidence pack mapped to your framework, with exceptions listed first.',
   },
   {
     id: 'alert-triage',
@@ -442,20 +510,6 @@ export const AGENT_BLUEPRINTS: AgentBlueprint[] = [
     human: 'Questions it cannot source go to the document owner.',
     outcome: 'A cited answer in seconds, plus a list of the gaps in your documentation.',
   },
-  {
-    id: 'compliance-evidence',
-    name: 'Compliance evidence agent',
-    domain: 'Governance and audit',
-    autonomy: 'Collects, never changes',
-    summary:
-      'Gathers control evidence on a schedule so audit preparation stops being a month of screenshots.',
-    trigger: 'A monthly schedule, or an auditor request.',
-    plan: 'Pull configuration and activity data for each control, compare it to the last run, then flag what changed.',
-    tools: ['Microsoft 365 and cloud APIs', 'Ticketing system', 'Vulnerability scanner'],
-    guardrails: ['Read-only access', 'Data minimisation', 'Tamper-evident storage'],
-    human: 'The control owner reviews and signs off each evidence pack.',
-    outcome: 'A dated evidence pack mapped to your framework, with exceptions listed first.',
-  },
 ];
 
 export const AGENT_PRINCIPLES = [
@@ -488,33 +542,26 @@ export const AGENT_PRINCIPLES = [
 export const AUTOMATIONS = [
   {
     icon: 'Plug',
-    title: 'System integrations',
-    description: 'Connect the CRM, accounting, ticketing, and inboxes so data is entered once.',
+    title: 'Connected systems',
+    description: 'Your CRM, accounts, and inboxes pass details to each other, so they are entered once.',
   },
   {
-    icon: 'FileText',
-    title: 'Document pipelines',
-    description: 'Extract, classify, and file invoices, forms, and contracts as they arrive.',
+    icon: 'Inbox',
+    title: 'Enquiries and requests',
+    description:
+      'Incoming requests are sorted, answered where the answer is known, and sent to the right person where it is not.',
+  },
+  {
+    icon: 'UserCheck',
+    title: 'Starters and leavers',
+    description: 'Accounts, access, and checklists run the same way for every person who joins or leaves.',
   },
   {
     icon: 'CalendarClock',
-    title: 'Scheduled reporting',
-    description: 'Reports that build and send themselves from live data, on the day they are due.',
+    title: 'Evidence and reporting',
+    description:
+      'Reports and compliance evidence gather themselves on schedule, ready for the person who signs them off.',
   },
-  {
-    icon: 'Repeat',
-    title: 'Back-office workflows',
-    description: 'Onboarding, approvals, and renewals that run the same way every time.',
-  },
-] as const;
-
-/** The stages drawn in the automation pipeline diagram. */
-export const AUTOMATION_PIPELINE = [
-  { icon: 'Inbox', label: 'Capture', detail: 'Email, forms, files' },
-  { icon: 'ScanSearch', label: 'Extract', detail: 'Fields and line items' },
-  { icon: 'ListChecks', label: 'Validate', detail: 'Rules and totals' },
-  { icon: 'GitBranch', label: 'Route', detail: 'By type and value' },
-  { icon: 'Database', label: 'Update', detail: 'CRM, accounts, reports' },
 ] as const;
 
 /* -------------------------------------------------------------------------- */
@@ -550,7 +597,7 @@ export const SECURITY_TRACKS: SecurityTrack[] = [
         description: 'Entra ID, Conditional Access, Defender, and secure baselines for Azure and AWS.',
       },
       {
-        icon: 'Radar',
+        icon: 'ScanSearch',
         title: 'Detection and monitoring',
         description: 'SIEM use cases, alert tuning, and detections mapped to MITRE ATT&CK.',
       },
@@ -747,31 +794,6 @@ export const FRAMEWORKS = [
 /* CRM, web & apps                                                            */
 /* -------------------------------------------------------------------------- */
 
-export const CRM_FEATURES = [
-  'Implementation and configuration',
-  'Data migration and clean-up',
-  'Pipeline and workflow automation',
-  'Email, phone, and accounting integrations',
-  'AI lead scoring, call notes, and follow-ups',
-  'Dashboards, health checks, and training',
-] as const;
-
-export const CRM_PIPELINE = [
-  { stage: 'New', deals: ['Website enquiry', 'Referral'] },
-  { stage: 'Qualified', deals: ['Discovery call booked'] },
-  { stage: 'Proposal', deals: ['Scope sent', 'Pricing review'] },
-  { stage: 'Won', deals: ['Kick-off scheduled'] },
-] as const;
-
-export const WEB_FEATURES = [
-  'Marketing and company websites',
-  'Web apps and SaaS products',
-  'iOS and Android apps',
-  'UX and interface design',
-  'Design systems and theming',
-  'Fast, accessible, and secure by default',
-] as const;
-
 /* -------------------------------------------------------------------------- */
 /* Approach                                                                   */
 /* -------------------------------------------------------------------------- */
@@ -779,9 +801,9 @@ export const WEB_FEATURES = [
 export const PROCESS_STEPS = [
   {
     number: '01',
-    title: 'Discover',
+    title: 'Review',
     description:
-      'We map the work, what it costs you in time, and the risks before recommending anything. Sometimes the answer is not AI.',
+      'We look at the work, the systems, the AI already in use, and the risks before recommending anything. Sometimes the answer is not AI.',
     outputs: ['Process map', 'Risk snapshot'],
   },
   {
@@ -809,28 +831,28 @@ export const PROCESS_STEPS = [
 
 export const DIFFERENTIATORS = [
   {
-    icon: 'Clock',
-    title: 'We start with the saving',
-    description:
-      'Before anything is built we work out what the task costs you now and what the fix will cost. If it does not stack up, we say so.',
-  },
-  {
     icon: 'ShieldCheck',
-    title: 'Secure, without the slowdown',
+    title: 'AI security is the specialism',
     description:
-      'The person designing your systems also threat-models them. Controls are in the first diagram, so nothing waits on a review at the end.',
+      'Testing, reviewing, and governing AI is the centre of the business. Everything else we do supports it.',
   },
   {
     icon: 'Wrench',
-    title: 'Senior hands on the work',
+    title: 'We build what we recommend',
     description:
-      'You talk to the person doing the build. Nothing gets handed to a junior after the sale.',
+      'The people who review your AI also implement it, so every recommendation comes with a way to do it.',
+  },
+  {
+    icon: 'Workflow',
+    title: 'Automation first',
+    description:
+      'Before anything is built we work out what the task costs you now and whether plain automation will do. If it does not stack up, we say so.',
   },
   {
     icon: 'BookOpen',
-    title: 'Built to be handed over',
+    title: 'Yours to keep',
     description:
-      'Documented, tested, and yours. You get the code, the runbook, and the reasoning behind each decision.',
+      'Documented, tested, and handed over. You get the code, the runbook, and the reasoning behind each decision.',
   },
   {
     icon: 'MapPin',
@@ -1016,13 +1038,13 @@ export const FEATURED_REVIEW = {
 /* -------------------------------------------------------------------------- */
 
 export const CONTACT_INTERESTS = [
-  'AI agents',
-  'Automation',
-  'IT support',
-  'Cyber security',
+  'AI security and governance',
   'AI Readiness Review',
-  'CRM',
-  'Website or app',
+  'AI implementation',
+  'AI support',
+  'IT support',
+  'CRM support',
+  'Cyber security',
   'Not sure yet',
 ] as const;
 

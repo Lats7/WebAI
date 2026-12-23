@@ -1,7 +1,9 @@
 import {
   AGENT_PRINCIPLES,
+  AI_SECURITY_PARTS,
+  AI_SUPPORT,
   AUTOMATIONS,
-  SAVINGS,
+  AUTOMATION_FIRST,
   SECURITY_TRACKS,
   type CONTACT_INTERESTS,
 } from '@/lib/constants';
@@ -15,14 +17,18 @@ import {
  * OWNER NOTE: the questions and answers describe how you work. Check each one
  * is true for you before you send traffic to these pages.
  *
- * The IT support page was written from three answers: it covers Microsoft 365
- * and Google Workspace administration, projects and migrations, and security.
- * It says plainly that hardware, printers, and office networks are not
- * included. Change that here if it is wrong.
+ * The order of the pages is the order of priority: AI security, review, and
+ * governance leads, then AI implementation and support, then IT support and
+ * CRM support. Cyber security is the foundation work behind the lead service.
+ *
+ * The IT support page covers Microsoft 365 and Google Workspace
+ * administration, projects and migrations, general IT, and security. The CRM
+ * support page was written from the CRM wording already on the site. Change
+ * either here if it is wrong.
  */
 
 export interface ServiceGroup {
-  /** Optional anchor, for links such as /services/ai-agents-automation#automation. */
+  /** Optional anchor, for links such as /services/ai-security#testing. */
   id?: string;
   heading: string;
   intro: string;
@@ -57,39 +63,105 @@ const track = (id: (typeof SECURITY_TRACKS)[number]['id']) => SECURITY_TRACKS.fi
 
 export const SERVICE_PAGES: ServicePage[] = [
   {
-    slug: 'ai-agents-automation',
-    name: 'AI agents and automation',
-    eyebrow: 'AI agents and automation',
-    title: ['AI agents and automation', 'that finish the job.'],
-    lead: 'We build agents and workflows that take hours of manual work off your team: reading documents, answering enquiries, moving data between systems. You get the time back, fewer errors, and a price agreed before we start.',
-    metaTitle: 'AI agents and automation, Melbourne',
+    slug: 'ai-security',
+    name: 'AI security, review, and governance',
+    eyebrow: 'AI security, review, and governance',
+    title: ['AI security, review, and governance,', 'before someone else tests it for you.'],
+    lead: 'If you run Copilot, a chatbot, or an agent, it can read and act on your behalf. We test what it can be talked into, review what it can reach, and put the rules in place that keep it useful and safe.',
+    metaTitle: 'AI security, review, and governance',
     metaDescription:
-      'AI agents and workflow automation that take manual work and cost out of Australian businesses. Scoped and priced up front, and built securely in Melbourne.',
-    interest: 'AI agents',
+      'AI security testing, AI reviews, and AI governance for Australian businesses. Prompt injection, data leakage, and agent permissions, checked by a security engineer.',
+    interest: 'AI security and governance',
+    statement: [
+      'We build agents, so we know how they break.',
+      'That is the difference between testing an AI system from a checklist and testing it the way an attacker would.',
+    ],
+    groups: AI_SECURITY_PARTS.map((part) => ({
+      id: part.id,
+      heading: part.heading,
+      intro: part.intro,
+      items: part.items,
+    })),
+    faqs: [
+      {
+        question: 'What is the difference between a test and a review?',
+        answer:
+          'A test attacks a system that already exists, to see what it can be made to do. A review looks at how AI is set up: what it can reach, who approves what, and which rules are written down. Most businesses start with a review, because it costs less and tells you what is worth testing.',
+      },
+      {
+        question: 'What is prompt injection?',
+        answer:
+          'It is when text an AI system reads contains instructions that the system follows. The text might be typed by a user, or hidden in an email, document, or web page the system processes. If the system can also take actions, such as sending email or reading files, an attacker can use it to do those things. No model fully prevents it, so the defence is in how the system is designed.',
+      },
+      {
+        question: 'We only use Copilot or ChatGPT. Is this relevant to us?',
+        answer:
+          'Yes, though the work is different. The main risks are staff putting sensitive information into tools that should not have it, and assistants surfacing files that were shared too widely. A data and access review and a clear usage policy deal with both.',
+      },
+      {
+        question: 'Can you test an agent or chatbot that someone else built?',
+        answer:
+          'Yes. Tell us what it can access and what it is allowed to do, and we will scope a test. You get a written report of what we could make it do, how serious each finding is, and how to fix it.',
+      },
+      {
+        question: 'How is this different from a normal penetration test?',
+        answer:
+          'A normal test looks for flaws in code and configuration. An AI system adds a new one: it can be persuaded. We test whether crafted input can make it reveal data, ignore its rules, or misuse the tools it has, using the OWASP Top 10 for LLM Applications as the reference.',
+      },
+      {
+        question: 'Do we need an AI governance framework?',
+        answer:
+          'Most small businesses need three things first: a list of approved tools, a one-page usage policy, and an owner. Frameworks such as the NIST AI Risk Management Framework and ISO/IEC 42001 matter when customers or regulators start asking for them. We can align you to either when that time comes.',
+      },
+    ],
+    related: ['prompt-injection-explained', 'one-page-ai-usage-policy'],
+    cta: {
+      title: ['Tell us what your AI', 'can reach.'],
+      description:
+        'Name the tools you run and what they have access to. We will tell you what is worth testing and what can wait.',
+    },
+  },
+
+  {
+    slug: 'ai-implementation-support',
+    name: 'AI implementation and support',
+    eyebrow: 'AI implementation and support',
+    title: ['AI implementation and support,', 'automation first.'],
+    lead: 'We automate the routine steps first, add AI only where the work needs reading or judgement, and stay on to run what we build. Each build is scoped, tested, and reviewed before it goes live.',
+    metaTitle: 'AI implementation and support, Melbourne',
+    metaDescription:
+      'AI implementation and support for Australian businesses. Automation first, AI agents where judgement is needed, and ongoing support after launch.',
+    interest: 'AI implementation',
     secondary: { label: 'Savings calculator', href: '/tools/automation-savings-calculator' },
     statement: [
-      'The cheapest hour of work is the one nobody has to do.',
-      'We look for the tasks that follow the same steps every time, automate them from start to end, and keep a person on the decisions that matter.',
+      'Most work does not need AI. It needs automating.',
+      'So we start with plain automation, add an agent only where the job needs judgement, and put every build through the same tests we run on other people’s systems.',
     ],
     groups: [
       {
-        heading: 'Where the savings come from',
-        intro:
-          'Automation pays off in four ways. We look for all four before we recommend building anything.',
-        items: SAVINGS,
-      },
-      {
-        heading: 'Safe by design, which is why it ships sooner',
-        intro:
-          'An agent can plan, call your systems, and complete a task from start to end. Four rules are built into every one from the first day, so there is no security review to wait for at the end.',
-        items: AGENT_PRINCIPLES,
+        heading: 'The automation-first strategy',
+        intro: 'Four steps, in this order, on every build. The order is what keeps cost and risk down.',
+        items: AUTOMATION_FIRST,
       },
       {
         id: 'automation',
-        heading: 'Automation, where an agent is overkill',
+        heading: 'What we automate',
         intro:
-          'A lot of work is better served by plain automation. It costs less to run, it is easier to test, and it does the same thing every time. We reach for an agent only where the task needs judgement.',
+          'Plain automation costs less to run, is easier to test, and does the same thing every time. This is where most builds start.',
         items: AUTOMATIONS,
+      },
+      {
+        heading: 'Agents, built to pass review',
+        intro:
+          'An agent can plan, call your systems, and complete a task from start to end. Four rules are built into every one from the first day.',
+        items: AGENT_PRINCIPLES,
+      },
+      {
+        id: 'support',
+        heading: 'Support after launch',
+        intro:
+          'AI systems drift as models, data, and staff change. We stay on to keep them working, or hand over cleanly if you would rather run it yourself.',
+        items: AI_SUPPORT,
       },
     ],
     faqs: [
@@ -102,6 +174,11 @@ export const SERVICE_PAGES: ServicePage[] = [
         question: 'Does building it securely slow things down?',
         answer:
           'No. The controls are part of the design from the first diagram, so there is no separate security review to wait for at the end. It also means fewer surprises when a customer or an insurer asks how the system works.',
+      },
+      {
+        question: 'What does support after launch include?',
+        answer:
+          'Monitoring what the system does and what it costs, rerunning the tests when the model or your data changes, and making changes as your business does. You choose ongoing support or a handover, and you can change your mind later.',
       },
       {
         question: 'What is the difference between an AI agent and automation?',
@@ -129,7 +206,7 @@ export const SERVICE_PAGES: ServicePage[] = [
           'It depends on scope. A focused automation between two systems is a much smaller job than an agent that works across several. We scope each build and give you a price in writing before any work starts.',
       },
     ],
-    related: ['agent-access-least-privilege', 'prompt-injection-explained'],
+    related: ['what-to-automate-first', 'agent-access-least-privilege'],
     cta: {
       title: ['Tell us what you want', 'off your plate.'],
       description:
@@ -141,7 +218,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     name: 'IT support',
     eyebrow: 'IT support',
     title: ['IT support that keeps', 'the business moving.'],
-    lead: 'We look after Microsoft 365 and Google Workspace, run your IT projects and migrations, and set security up properly from the start. Take it as a monthly plan or one job at a time.',
+    lead: 'We look after Microsoft 365 and Google Workspace, run your IT projects and migrations, handle general IT, and set security up properly from the start. Take it as a monthly plan or one job at a time.',
     metaTitle: 'IT support for small business, Melbourne',
     metaDescription:
       'IT support for Australian small businesses: Microsoft 365 and Google Workspace admin, migrations and projects, and security built in. Monthly or by the job.',
@@ -266,9 +343,9 @@ export const SERVICE_PAGES: ServicePage[] = [
     ],
     faqs: [
       {
-        question: 'What is not included?',
+        question: 'What counts as general IT?',
         answer:
-          'Hardware repairs, printers, and office networks. We look after your cloud platform, your accounts, and your projects. If you need someone on site for devices every week, a local provider is a better fit for that part, and we are happy to work alongside one.',
+          'The everyday work that keeps a small business running: accounts, email, files, licences, and the changes that come up when people join, leave, or change roles. If you need something outside that, ask. We will say plainly whether we do it.',
       },
       {
         question: 'Can we start with one job and move to a plan later?',
@@ -301,6 +378,120 @@ export const SERVICE_PAGES: ServicePage[] = [
       title: ['Tell us what is', 'getting in the way.'],
       description:
         'A messy tenant, a migration you keep putting off, or nobody looking after IT at all. Say where things stand and we will tell you what we would do first.',
+    },
+  },
+  {
+    slug: 'crm-support',
+    name: 'CRM support',
+    eyebrow: 'CRM support',
+    title: ['CRM support for a system', 'your team wants to use.'],
+    lead: 'Most CRM problems are data and process problems. We fix those first, then automate the follow-up work so the pipeline stays current without anyone chasing it. Our Salesforce work runs from day-to-day administration to full migrations, and we work with other major platforms too.',
+    metaTitle: 'CRM support and administration, Melbourne',
+    metaDescription:
+      'CRM support for Australian businesses: Salesforce administration, data clean-up and migration, integrations, and pipeline automation from a Melbourne team.',
+    interest: 'CRM support',
+    statement: [
+      'A CRM is only as good as the data in it.',
+      'When records are duplicated, stages mean different things to different people, and updates depend on memory, nobody trusts the reports. We fix the data and the process, then automate the upkeep.',
+    ],
+    groups: [
+      {
+        heading: 'Administration and clean-up',
+        intro: 'The ongoing care that keeps a CRM matching how you sell.',
+        items: [
+          {
+            icon: 'UserCheck',
+            title: 'Day-to-day administration',
+            description: 'Users, fields, layouts, and permissions kept in order as the team and the process change.',
+          },
+          {
+            icon: 'Database',
+            title: 'Data clean-up',
+            description: 'Duplicates merged, stages redefined, and required fields that mean something.',
+          },
+          {
+            icon: 'Gauge',
+            title: 'Dashboards and health checks',
+            description: 'Reports your team trusts, and a regular check that the data still supports them.',
+          },
+        ],
+      },
+      {
+        heading: 'Projects',
+        intro: 'One-off jobs with a scope agreed in writing.',
+        items: [
+          {
+            icon: 'Wrench',
+            title: 'Implementation and configuration',
+            description: 'A new CRM set up around your sales process, not the other way round.',
+          },
+          {
+            icon: 'ArrowRightLeft',
+            title: 'Data migration',
+            description: 'Moving from spreadsheets or another CRM, with the history intact.',
+          },
+          {
+            icon: 'Plug',
+            title: 'Integrations',
+            description: 'Email, phone, and accounting connected, so details are entered once.',
+          },
+        ],
+      },
+      {
+        heading: 'Automation and AI',
+        intro:
+          'Once the data is sound, the upkeep can run itself. Anything that reaches a customer still waits for a person.',
+        items: [
+          {
+            icon: 'Workflow',
+            title: 'Pipeline automation',
+            description: 'Follow-ups, reminders, and stage changes that happen without anyone chasing them.',
+          },
+          {
+            icon: 'Bot',
+            title: 'AI lead scoring and call notes',
+            description: 'Leads ranked, calls summarised, and next steps drafted for a person to approve.',
+          },
+          {
+            icon: 'GraduationCap',
+            title: 'Training',
+            description: 'Short, practical sessions so the team uses what was built.',
+          },
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: 'Which CRMs do you work with?',
+        answer:
+          'Most of our CRM work is in Salesforce, from day-to-day administration to full migrations. We also work with other major platforms. Tell us what you run and we will say plainly whether we are the right fit.',
+      },
+      {
+        question: 'Our CRM is a mess. Where do you start?',
+        answer:
+          'With the data and the process, not with new features. We agree what each stage means, clean up duplicates, and remove fields nobody uses. Automation comes after that, because automating a mess gives you a faster mess.',
+      },
+      {
+        question: 'Can you add AI to our CRM?',
+        answer:
+          'Yes, where it helps: scoring leads, summarising calls, and drafting follow-ups. A person approves anything that goes to a customer, and the AI sees only the records it needs.',
+      },
+      {
+        question: 'Do we need a new CRM?',
+        answer:
+          'Usually not. Most problems come from how the system is set up and used, and those can be fixed in place. If a move is the right answer, we will say so and plan the migration.',
+      },
+      {
+        question: 'How does this connect to your AI security work?',
+        answer:
+          'A CRM holds customer data, so any AI or automation attached to it gets the same review as everything else we build: least access, approval for anything sent to a customer, and a log of what it did.',
+      },
+    ],
+    related: ['what-to-automate-first', 'automation-payback'],
+    cta: {
+      title: ['Tell us what your CRM', 'is not doing for you.'],
+      description:
+        'Bad data, a pipeline nobody trusts, or follow-ups that depend on memory. Say what is wrong and we will tell you what we would fix first.',
     },
   },
   {
@@ -354,55 +545,6 @@ export const SERVICE_PAGES: ServicePage[] = [
       title: ['Tell us what you need', 'to prove.'],
       description:
         'A customer questionnaire, an insurer’s form, an audit, or a nagging feeling. Say what prompted this and we will tell you the shortest path.',
-    },
-  },
-  {
-    slug: 'ai-security',
-    name: 'AI security',
-    eyebrow: 'AI security',
-    title: ['AI security testing,', 'before an attacker does it for you.'],
-    lead: 'If you run Copilot, a chatbot, or an agent, it can read and do things on your behalf. We test what it can be talked into, check what it can reach, and put the rules in place to keep it useful and safe.',
-    metaTitle: 'AI and LLM security testing, Australia',
-    metaDescription:
-      'AI and LLM security testing and governance for Australian businesses. Prompt injection, data leakage, and tool abuse, tested by a security engineer.',
-    interest: 'Cyber security',
-    statement: [
-      'We build agents, so we know how they break.',
-      'That is the difference between testing an AI system from a checklist and testing it the way an attacker would.',
-    ],
-    groups: [{ heading: track('ai').heading, intro: track('ai').intro, items: track('ai').items }],
-    faqs: [
-      {
-        question: 'What is prompt injection?',
-        answer:
-          'It is when text an AI system reads contains instructions that the system follows. The text might be typed by a user, or hidden in an email, document, or web page the system processes. If the system can also take actions, such as sending email or reading files, an attacker can use it to do those things. No model fully prevents it, so the defence is in how the system is designed.',
-      },
-      {
-        question: 'We only use Copilot or ChatGPT. Is this relevant to us?',
-        answer:
-          'Yes, though the work is different. The main risks are staff putting sensitive information into tools that should not have it, and assistants surfacing files that were shared too widely. A data and access review and a clear usage policy deal with both.',
-      },
-      {
-        question: 'Can you test an agent or chatbot that someone else built?',
-        answer:
-          'Yes. Tell us what it can access and what it is allowed to do, and we will scope a test. You get a written report of what we could make it do, how serious each finding is, and how to fix it.',
-      },
-      {
-        question: 'How is this different from a normal penetration test?',
-        answer:
-          'A normal test looks for flaws in code and configuration. An AI system adds a new one: it can be persuaded. We test whether crafted input can make it reveal data, ignore its rules, or misuse the tools it has, using the OWASP Top 10 for LLM Applications as the reference.',
-      },
-      {
-        question: 'Do we need an AI governance framework?',
-        answer:
-          'Most small businesses need three things first: a list of approved tools, a one-page usage policy, and an owner. Frameworks such as the NIST AI Risk Management Framework and ISO/IEC 42001 matter when customers or regulators start asking for them. We can align you to either when that time comes.',
-      },
-    ],
-    related: ['prompt-injection-explained', 'agent-access-least-privilege'],
-    cta: {
-      title: ['Tell us what your AI', 'can reach.'],
-      description:
-        'Name the tools you run and what they have access to. We will tell you what is worth testing and what can wait.',
     },
   },
 ];

@@ -67,7 +67,6 @@ const config: Config = {
       maxWidth: {
         site: '80rem',
       },
-      // `sweep` is defined in app/globals.css because the radar uses it too.
       keyframes: {
         ping: {
           '0%': { transform: 'scale(1)', opacity: '0.7' },
@@ -93,7 +92,6 @@ const config: Config = {
         },
       },
       animation: {
-        sweep: 'sweep 9s linear infinite',
         ping: 'ping 2.2s cubic-bezier(0, 0, 0.2, 1) infinite',
         dash: 'dash 1.6s linear infinite',
         travel: 'travel 5s linear infinite',

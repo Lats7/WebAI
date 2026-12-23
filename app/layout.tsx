@@ -3,7 +3,6 @@ import { Geist, Geist_Mono, Instrument_Serif } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/next';
 import { Footer } from '@/components/layout/Footer';
 import { Navbar } from '@/components/layout/Navbar';
-import { StatusBar } from '@/components/layout/StatusBar';
 import { AttributionCapture } from '@/components/shared/AttributionCapture';
 import { Backdrop } from '@/components/shared/Backdrop';
 import { CommandMenuLoader } from '@/components/shared/CommandMenuLoader';
@@ -23,14 +22,14 @@ const sans = Geist({
   display: 'swap',
 });
 
-// Labels, codes, and the console in Mission Control.
+// Timestamps, keyboard hints, and code.
 const mono = Geist_Mono({
   subsets: ['latin'],
   variable: '--font-mono',
   display: 'swap',
 });
 
-// Headline accent in Workspace.
+// Headline accent in the light style.
 const serif = Instrument_Serif({
   subsets: ['latin'],
   variable: '--font-serif',
@@ -39,7 +38,7 @@ const serif = Instrument_Serif({
   style: ['normal', 'italic'],
 });
 
-const title = `${COMPANY.fullName} | AI automation and IT support, Melbourne`;
+const title = `${COMPANY.fullName} | AI security, review, and governance`;
 
 // While the holding page is on, the site shows one message and no navigation. See lib/holding.ts.
 const holding = isHolding();
@@ -136,7 +135,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Navbar />
               <main id="main">{children}</main>
               <Footer />
-              <StatusBar />
               <CommandMenuLoader />
             </Motion>
             <RevealObserver />

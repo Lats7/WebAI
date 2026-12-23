@@ -1,7 +1,7 @@
 'use client';
 
 import { type KeyboardEvent, type MouseEvent } from 'react';
-import { PanelsTopLeft, Radar } from 'lucide-react';
+import { Moon, Sun } from 'lucide-react';
 import { setTheme, useTheme, THEME_META, type Theme } from '@/lib/theme';
 import { cn } from '@/lib/utils';
 
@@ -11,9 +11,9 @@ interface ThemeSwitchProps {
   className?: string;
 }
 
-const OPTIONS: { value: Theme; Icon: typeof Radar }[] = [
-  { value: 'mission', Icon: Radar },
-  { value: 'workspace', Icon: PanelsTopLeft },
+const OPTIONS: { value: Theme; Icon: typeof Moon }[] = [
+  { value: 'mission', Icon: Moon },
+  { value: 'workspace', Icon: Sun },
 ];
 
 /**

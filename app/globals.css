@@ -42,11 +42,11 @@
   --radius-chip: 2px;
   --radius-stage: 4px;
 
-  --font-label: var(--font-mono);
+  --font-label: var(--font-sans);
   --display-weight: 500;
   --display-tracking: -0.042em;
-  --label-size: 0.6875rem;
-  --label-tracking: 0.14em;
+  --label-size: 0.75rem;
+  --label-tracking: 0.07em;
   --label-transform: uppercase;
   --label-weight: 500;
 
@@ -190,10 +190,6 @@
     color: rgb(var(--accent));
   }
 
-  :root[data-theme='mission'] .accent-word {
-    text-shadow: 0 0 48px rgb(var(--accent) / 0.28);
-  }
-
   :root[data-theme='workspace'] .accent-word {
     font-family: var(--font-serif), Georgia, serif;
     font-style: italic;
@@ -296,31 +292,6 @@
       background-color 0.3s ease;
   }
 
-  /* Mission: HUD corner brackets. Opt in, so they mark only the key frames. */
-  :root[data-theme='mission'] .bracketed::before,
-  :root[data-theme='mission'] .bracketed::after {
-    content: '';
-    position: absolute;
-    z-index: 2;
-    width: 10px;
-    height: 10px;
-    pointer-events: none;
-  }
-
-  :root[data-theme='mission'] .bracketed::before {
-    top: -1px;
-    left: -1px;
-    border-top: 1px solid rgb(var(--accent));
-    border-left: 1px solid rgb(var(--accent));
-  }
-
-  :root[data-theme='mission'] .bracketed::after {
-    right: -1px;
-    bottom: -1px;
-    border-right: 1px solid rgb(var(--accent));
-    border-bottom: 1px solid rgb(var(--accent));
-  }
-
   :root[data-theme='mission'] .card-hover:hover {
     border-color: rgb(var(--accent) / 0.4);
     background: rgb(var(--panel) / 0.95);
@@ -374,7 +345,7 @@
 
   :root[data-theme='mission'] .stage {
     background:
-      radial-gradient(ellipse 70% 90% at 50% -10%, rgb(var(--accent) / 0.14), transparent 65%),
+      radial-gradient(ellipse 70% 90% at 50% -10%, rgb(var(--accent) / 0.07), transparent 65%),
       rgb(var(--panel) / 0.55);
   }
 
@@ -435,34 +406,14 @@
     padding: 0.95rem 1.6rem;
   }
 
-  :root[data-theme='mission'] .btn {
-    font-family: var(--font-mono), ui-monospace, monospace;
-    font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  :root[data-theme='mission'] .btn-sm {
-    font-size: 0.6875rem;
-  }
 
   .btn-primary {
     background: rgb(var(--btn-bg));
     color: rgb(var(--btn-fg));
   }
 
-  :root[data-theme='mission'] .btn-primary {
-    box-shadow:
-      0 0 0 1px rgb(var(--accent) / 0.4),
-      0 0 34px -10px rgb(var(--accent) / 0.75);
-  }
-
   :root[data-theme='mission'] .btn-primary:hover {
     background: rgb(var(--fg));
-    box-shadow:
-      0 0 0 1px rgb(var(--fg) / 0.6),
-      0 0 44px -8px rgb(var(--accent) / 0.9);
   }
 
   :root[data-theme='workspace'] .btn-primary {
@@ -503,12 +454,6 @@
     font-weight: 500;
     line-height: 1.25;
     white-space: nowrap;
-  }
-
-  :root[data-theme='mission'] .chip {
-    font-size: 0.6875rem;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
   }
 
   /* Tinted chip that takes its colour from --k (see [data-kind] below) */
@@ -621,8 +566,8 @@
     position: absolute;
     inset: 0;
     background:
-      radial-gradient(ellipse 60% 42% at 50% -12%, rgb(var(--accent) / 0.13), transparent 70%),
-      radial-gradient(ellipse 36% 30% at 100% 0%, rgb(var(--accent-2) / 0.07), transparent 70%);
+      radial-gradient(ellipse 60% 42% at 50% -12%, rgb(var(--accent) / 0.08), transparent 70%),
+      radial-gradient(ellipse 36% 30% at 100% 0%, rgb(var(--accent-2) / 0.05), transparent 70%);
   }
 
   .backdrop-workspace {
@@ -646,28 +591,6 @@
 
   :root[data-theme='workspace'] .grain {
     mix-blend-mode: multiply;
-  }
-
-  /* Radar rings behind the mission console */
-  .radar {
-    position: absolute;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    background:
-      linear-gradient(to right, transparent calc(50% - 0.5px), rgb(var(--line) / 0.12) calc(50% - 0.5px) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
-      linear-gradient(to bottom, transparent calc(50% - 0.5px), rgb(var(--line) / 0.12) calc(50% - 0.5px) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
-      repeating-radial-gradient(circle, transparent 0 79px, rgb(var(--line) / 0.12) 79px 80px);
-    -webkit-mask-image: radial-gradient(circle, black 30%, transparent 68%);
-    mask-image: radial-gradient(circle, black 30%, transparent 68%);
-  }
-
-  .radar::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background: conic-gradient(from 0deg, transparent 0 80%, rgb(var(--accent) / 0.3) 100%);
-    animation: sweep 10s linear infinite;
   }
 
   /* ==========================================================================
@@ -697,10 +620,8 @@
   }
 
   :root[data-theme='mission'] .theme-switch-thumb {
-    background: rgb(var(--accent) / 0.16);
-    box-shadow:
-      inset 0 0 0 1px rgb(var(--accent) / 0.55),
-      0 0 18px -4px rgb(var(--accent) / 0.6);
+    background: rgb(var(--accent) / 0.14);
+    box-shadow: inset 0 0 0 1px rgb(var(--accent) / 0.45);
   }
 
   :root[data-theme='workspace'] .theme-switch-thumb {
@@ -728,12 +649,6 @@
     transition: color 0.3s ease;
   }
 
-  :root[data-theme='mission'] .theme-switch button {
-    font-size: 0.65rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
   .theme-switch button:hover {
     color: rgb(var(--fg));
   }
@@ -748,7 +663,7 @@
 
   /* ==========================================================================
      Agent console
-     One DOM, two treatments: terminal trace in mission, task list in workspace.
+     One DOM, two treatments: a ruled activity list in dark, soft task rows in light.
      ========================================================================== */
 
   .console-steps {
@@ -775,23 +690,18 @@
     overflow-wrap: anywhere;
   }
 
-  /* Mission: mono trace rows */
-  :root[data-theme='mission'] .console {
-    background-image: repeating-linear-gradient(to bottom, transparent 0 3px, rgb(var(--line) / 0.02) 3px 4px);
-  }
-
+  /* Dark: ruled activity rows */
   :root[data-theme='mission'] .step {
-    grid-template-columns: 4.1rem 5rem minmax(0, 1fr);
-    gap: 0.65rem;
-    padding: 0.55rem 1.1rem;
+    grid-template-columns: 3.4rem 5.4rem minmax(0, 1fr);
+    gap: 0.75rem;
+    padding: 0.6rem 1.1rem;
     border-left: 2px solid transparent;
-    font-family: var(--font-mono), ui-monospace, monospace;
-    font-size: 0.75rem;
+    font-size: 0.8125rem;
     line-height: 1.5;
   }
 
   :root[data-theme='mission'] .step + .step {
-    border-top: 1px dashed rgb(var(--line) / 0.09);
+    border-top: 1px solid rgb(var(--line) / 0.07);
   }
 
   :root[data-theme='mission'] .step[data-state='active'] {
@@ -801,13 +711,14 @@
 
   :root[data-theme='mission'] .step-time {
     color: rgb(var(--fg-3));
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
   }
 
   :root[data-theme='mission'] .step-kind {
     color: rgb(var(--k));
+    font-size: 0.75rem;
     font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
   }
 
   :root[data-theme='mission'] .step-text {
@@ -816,17 +727,6 @@
 
   :root[data-theme='mission'] .step[data-state='active'] .step-text {
     color: rgb(var(--fg));
-  }
-
-  :root[data-theme='mission'] .step[data-state='active'] .step-text::after {
-    content: '';
-    display: inline-block;
-    width: 0.5em;
-    height: 1em;
-    margin-left: 0.35em;
-    vertical-align: text-bottom;
-    background: rgb(var(--k));
-    animation: blink 1.1s steps(1) infinite;
   }
 
   :root[data-theme='mission'] .step-check {
@@ -895,7 +795,7 @@
   /* Small screens. Must stay after the rules above so it overrides them. */
   @media (max-width: 480px) {
     :root[data-theme='mission'] .step {
-      grid-template-columns: 4.6rem minmax(0, 1fr);
+      grid-template-columns: 5rem minmax(0, 1fr);
     }
 
     :root[data-theme='mission'] .step-time {
@@ -1003,23 +903,6 @@
    Keyframes
    ========================================================================== */
 
-@keyframes sweep {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes blink {
-  0%,
-  55% {
-    opacity: 1;
-  }
-  56%,
-  100% {
-    opacity: 0;
-  }
-}
-
 @keyframes marquee {
   to {
     transform: translateX(-100%);
@@ -1073,10 +956,6 @@
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
-  }
-
-  .radar::after {
-    display: none;
   }
 
   .js [data-reveal] {

@@ -66,7 +66,7 @@ export function Body() {
           with it.
         </li>
         <li>
-          <strong>Chasing.</strong> Reminders for overdue invoices, unsigned documents, and information a
+          <strong>Chasing.</strong> Reminders for overdue payments, unsigned documents, and information a
           customer still owes you.
         </li>
         <li>
@@ -109,10 +109,10 @@ export function Body() {
         and does the same thing every time. Use it wherever the steps are known.
       </p>
       <p>
-        An AI agent earns its place at the step that needs reading or judgement: a supplier invoice in an
-        unfamiliar layout, a customer email that could mean three things. Many good builds are mostly plain
-        automation with one AI step in the middle. We explain the difference in more detail on the{' '}
-        <Link href="/services/ai-agents-automation">AI agents and automation page</Link>.
+        An AI agent earns its place at the step that needs reading or judgement: a form filled in the wrong
+        way, a customer email that could mean three things. Many good builds are mostly plain automation with
+        one AI step in the middle. We explain the difference in more detail on the{' '}
+        <Link href="/services/ai-implementation-support">AI implementation and support page</Link>.
       </p>
 
       <h2>How to run the first one</h2>
@@ -152,8 +152,8 @@ export function Body() {
       <h2>The mistake to avoid</h2>
       <p>
         The most common mistake is scope. &ldquo;Automate accounts&rdquo; is a programme of work with no clear
-        end. &ldquo;Enter supplier invoices from the accounts inbox as draft bills&rdquo; is a job you can
-        build, test, and measure.
+        end. &ldquo;Send each new web enquiry to the right person with the customer&rsquo;s history
+        attached&rdquo; is a job you can build, test, and measure.
       </p>
       <p>
         If you are not sure whether a task is worth it, work through{' '}

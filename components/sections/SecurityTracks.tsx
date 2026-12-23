@@ -191,7 +191,7 @@ export function SecurityTracks({ samplesOnly = false }: SecurityTracksProps) {
                 onClick={() => setActiveId(item.id)}
                 className={cn(
                   'relative shrink-0 px-4 py-4 transition-colors duration-200 sm:px-6',
-                  'mc:-mt-px mc:border-t-2 mc:font-mono mc:text-xs mc:font-medium mc:uppercase mc:tracking-[0.12em]',
+                  'mc:-mt-px mc:border-t-2 mc:text-sm mc:font-medium',
                   'ws:rounded-full ws:py-2 ws:text-sm ws:font-medium',
                   selected
                     ? 'mc:border-accent mc:bg-accent/[0.06] mc:text-accent ws:bg-fg ws:text-bg'

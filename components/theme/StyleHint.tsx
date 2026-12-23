@@ -64,9 +64,9 @@ export function StyleHint() {
             className="absolute -top-[5px] right-6 h-2 w-2 rotate-45 border-l border-t border-accent/50 bg-panel ws:border-edge"
             aria-hidden="true"
           />
-          <p className="text-sm font-semibold text-fg">Two looks, one site</p>
+          <p className="text-sm font-semibold text-fg">Dark or light</p>
           <p className="mt-1 text-xs leading-relaxed text-fg-2">
-            Prefer something calmer? Switch between Mission Control and Workspace here.
+            Prefer a lighter page? Switch between the dark and light styles here.
           </p>
           <button
             type="button"

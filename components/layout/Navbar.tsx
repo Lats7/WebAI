@@ -70,7 +70,7 @@ export function Navbar() {
       <header
         className={cn(
           'fixed inset-x-0 top-0 z-50 transition-[background-color,border-color,padding] duration-300',
-          // Mission: full-width console bar. Workspace: floating pill.
+          // Dark: full-width bar. Light: floating pill.
           'mc:border-b ws:px-3 ws:pt-3',
           solid ? 'mc:border-edge mc:bg-bg/80 mc:backdrop-blur-xl' : 'mc:border-transparent'
         )}
@@ -96,9 +96,8 @@ export function Navbar() {
                     href={item.href}
                     aria-current={current ? 'page' : undefined}
                     className={cn(
-                      'block whitespace-nowrap px-2.5 py-2 transition-colors duration-200 xl:px-3',
-                      'mc:font-mono mc:text-[0.6875rem] mc:font-medium mc:uppercase mc:tracking-[0.12em]',
-                      'ws:rounded-full ws:text-sm ws:font-medium',
+                      'block whitespace-nowrap px-2.5 py-2 text-sm font-medium transition-colors duration-200 xl:px-3',
+                      'ws:rounded-full',
                       current ? 'text-fg mc:text-accent ws:bg-raised' : 'text-fg-3 hover:text-fg'
                     )}
                   >
@@ -106,7 +105,7 @@ export function Navbar() {
                   </Link>
                   {current && (
                     <span
-                      className="mc-only absolute inset-x-3 -bottom-px h-px bg-accent shadow-[0_0_10px_rgb(var(--accent))]"
+                      className="mc-only absolute inset-x-3 -bottom-px h-px bg-accent"
                       aria-hidden="true"
                     />
                   )}
@@ -187,10 +186,7 @@ export function Navbar() {
                       className="flex items-center justify-between py-4 text-fg"
                     >
                       <span className="display text-2xl">{item.label}</span>
-                      <span className="label text-fg-3" aria-hidden="true">
-                        <span className="mc-only">0{index + 1}</span>
-                        <ArrowRight size={16} className="ws-only" />
-                      </span>
+                      <ArrowRight size={16} className="text-fg-3" aria-hidden="true" />
                     </Link>
                   </motion.li>
                 ))}

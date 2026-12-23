@@ -24,10 +24,9 @@ export function Hero() {
               <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-ok" />
             </span>
             Open for new projects
-            <span className="inline-flex items-center gap-2.5 mc:max-sm:hidden">
+            <span className="inline-flex items-center gap-2.5 max-sm:hidden">
               <span className="text-fg-3" aria-hidden="true">
-                <span className="mc-only">{'//'}</span>
-                <span className="ws-only">·</span>
+                ·
               </span>
               {COMPANY.location}
             </span>
@@ -37,25 +36,25 @@ export function Hero() {
             <div className="[container-type:inline-size] xl:col-span-8">
               {/* Slides in fully opaque: this is the largest thing on the first screen. */}
               <h1 className="rise-solid display hero-title text-fg">
-                Cut the busywork.
+                Automate first.
                 <br />
-                <span className="accent-word">Keep the savings.</span>
+                <span className="accent-word">Prove it&rsquo;s safe.</span>
               </h1>
             </div>
 
             <div className="rise xl:col-span-4 xl:pb-2" style={delay(0.12)}>
               <p className="max-w-2xl text-lg leading-relaxed text-fg-2">
-                We build AI agents and automation that take hours of manual work off your team, and we look
-                after the IT behind them.{' '}
-                <span className="text-fg">Secure from day one, without slowing you down.</span>
+                We test, review, and govern the AI your business runs, and we build and support the
+                automation you want next.{' '}
+                <span className="text-fg">One team for AI security and for implementation.</span>
               </p>
               <div className="mt-7 flex flex-col gap-3 sm:flex-row">
                 <Link href="/#contact" className="btn btn-primary btn-lg">
                   Start a project
                   <ArrowRight size={16} aria-hidden="true" />
                 </Link>
-                <Link href="/tools/automation-savings-calculator" className="btn btn-secondary btn-lg">
-                  Savings calculator
+                <Link href="/ai-readiness-review" className="btn btn-secondary btn-lg">
+                  AI Readiness Review
                 </Link>
               </div>
             </div>
@@ -64,27 +63,13 @@ export function Hero() {
 
         {/* Console on its stage */}
         <div className="rise px-3 sm:px-6 lg:px-10" style={delay(0.22)}>
-          <div className="stage px-3 pb-4 pt-12 sm:px-6 sm:pb-6 lg:px-12 lg:pb-10 lg:pt-16 ws:pt-6 sm:ws:pt-8 lg:ws:pt-12">
-            <div
-              className="radar mc-only left-1/2 top-1/2 w-[70rem] -translate-x-1/2 -translate-y-1/2"
-              aria-hidden="true"
-            />
-            <div className="mc-only absolute inset-x-4 top-4 flex items-center justify-between gap-4" aria-hidden="true">
-              <span className="label !text-[0.625rem] text-fg-3">
-                <span className="text-signal">Stage 01</span> {'//'} Live demo
-              </span>
-              <span className="label hidden !text-[0.625rem] tabular-nums text-fg-3 sm:block">
-                Lat {COMPANY.coordinates.lat} <span className="mx-1 text-edge-strong">|</span> Lon{' '}
-                {COMPANY.coordinates.lon} <span className="mx-1 text-edge-strong">|</span>{' '}
-                <span className="text-fg-2">Melbourne</span>
-              </span>
-            </div>
+          <div className="stage px-3 pb-4 pt-6 sm:px-6 sm:pb-6 sm:pt-8 lg:px-12 lg:pb-10 lg:pt-12">
 
             <div className="relative">
               <AgentConsole />
             </div>
             <p className="relative mt-4 text-center text-xs text-fg-3 ws:text-fg-2">
-              A simulated run. Real agents stop at the same point and wait for a person.
+              A simulated run. A real agent stops at the same point and waits for a person.
             </p>
           </div>
         </div>

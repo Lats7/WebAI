@@ -88,7 +88,7 @@ export default function PrivacyPage() {
               </ul>
               <h3>Stored in your browser</h3>
               <p>
-                Your choice of site style (Mission Control or Workspace), so the site looks the same when you come
+                Your choice of site style (dark or light), so the site looks the same when you come
                 back. This never leaves your device.
               </p>
               <h3>What we do not collect</h3>

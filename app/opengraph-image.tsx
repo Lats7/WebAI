@@ -7,9 +7,9 @@ export const alt = SHARE_IMAGE.alt;
 export const size = { width: SHARE_IMAGE.width, height: SHARE_IMAGE.height };
 export const contentType = 'image/png';
 
-const TAGS = ['AI agents', 'Automation', 'IT support', 'Security', 'CRM, web, apps'];
+const TAGS = ['AI security', 'AI review', 'AI governance', 'Implementation', 'Support'];
 
-/** Social share card, drawn in the Mission Control style. */
+/** Social share card, drawn in the dark style. */
 export default function OpenGraphImage() {
   if (isHolding()) {
     return new ImageResponse(
@@ -83,7 +83,7 @@ export default function OpenGraphImage() {
 
         <div style={{ display: 'flex', flexDirection: 'column' }}>
           <div style={{ display: 'flex', fontSize: 86, fontWeight: 700, letterSpacing: -4, lineHeight: 1.02 }}>
-            Cut the busywork.
+            Automate first.
           </div>
           <div
             style={{
@@ -95,7 +95,7 @@ export default function OpenGraphImage() {
               color: '#40c4ff',
             }}
           >
-            Keep the savings.
+            Prove it's safe.
           </div>
         </div>
 

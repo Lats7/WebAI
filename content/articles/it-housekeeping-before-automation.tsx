@@ -84,13 +84,13 @@ export function Body() {
 
       <h2>4. Files with a home</h2>
       <p>
-        An automation has to be told where things are. If invoices live in four places under four naming
+        An automation has to be told where things are. If contracts live in four places under four naming
         habits, a person copes. Software does not.
       </p>
       <ul>
         <li>One place for each kind of document.</li>
         <li>
-          A naming pattern everyone follows, such as the supplier name followed by the invoice number.
+          A naming pattern everyone follows, such as the client name followed by the date.
         </li>
         <li>
           Business files in shared drives or sites the business owns, not in one person&rsquo;s own drive. When

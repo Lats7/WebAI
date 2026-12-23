@@ -10,19 +10,19 @@ const COLUMNS = [
   {
     heading: 'Services',
     links: [
-      { label: 'AI agents and automation', href: '/services/ai-agents-automation' },
+      { label: 'AI security, review, and governance', href: '/services/ai-security' },
+      { label: 'AI implementation and support', href: '/services/ai-implementation-support' },
       { label: 'IT support', href: '/services/it-support' },
+      { label: 'CRM support', href: '/services/crm-support' },
       { label: 'Cyber security', href: '/services/cyber-security' },
-      { label: 'AI security', href: '/services/ai-security' },
-      { label: 'CRM, web, and apps', href: '/#build' },
     ],
   },
   {
     heading: 'Start here',
     links: [
-      { label: 'Savings calculator', href: '/tools/automation-savings-calculator' },
       { label: 'AI Readiness Review', href: '/ai-readiness-review' },
       { label: 'Free self-check', href: '/tools/ai-readiness-check' },
+      { label: 'Savings calculator', href: '/tools/automation-savings-calculator' },
       { label: 'Work', href: '/work' },
       { label: 'Insights', href: '/insights' },
     ],
@@ -34,13 +34,13 @@ const linkClass = 'inline-block py-1 text-sm text-fg-2 transition-colors hover:t
 
 export function Footer() {
   return (
-    <footer className="relative mc:pb-8">
+    <footer className="relative">
       <div className="frame">
         {/* Closing call to action */}
         <div className="cell cell-marks flex flex-col gap-8 px-5 py-16 sm:px-8 lg:flex-row lg:items-end lg:justify-between lg:px-14 lg:py-24">
           <p className="statement max-w-3xl text-[clamp(1.8rem,4vw,3.25rem)]">
-            Have something slow, manual, or costly?{' '}
-            <span className="muted">Tell us about it and we will say honestly whether we can help.</span>
+            Running AI, or about to?{' '}
+            <span className="muted">Tell us what it does and we will say honestly whether we can help.</span>
           </p>
           <Link href="/#contact" className="btn btn-primary btn-lg shrink-0 self-start lg:self-auto">
             Start a project

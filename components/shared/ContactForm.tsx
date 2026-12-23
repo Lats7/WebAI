@@ -141,9 +141,6 @@ export function ContactForm({
     <form onSubmit={handleSubmit} className={cn('card bracketed p-6 shadow-pop sm:p-9', className)} noValidate={false}>
       <div className="mb-7 flex items-center justify-between gap-4 border-b border-edge pb-5">
         <p className="label text-fg-2">{title}</p>
-        <span className="mc-only label text-signal" aria-hidden="true">
-          Form 01
-        </span>
       </div>
 
       {/* Bots fill this in. People never see it. */}

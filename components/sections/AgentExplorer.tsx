@@ -99,7 +99,7 @@ export function AgentExplorer() {
                 {/* Active marker sits on the rail */}
                 <span
                   className={cn(
-                    'absolute -left-px bottom-3 top-3 hidden w-0.5 bg-accent transition-opacity duration-300 lg:block mc:shadow-[0_0_12px_rgb(var(--accent))]',
+                    'absolute -left-px bottom-3 top-3 hidden w-0.5 bg-accent transition-opacity duration-300 lg:block',
                     selected ? 'opacity-100' : 'opacity-0'
                   )}
                   aria-hidden="true"
@@ -180,7 +180,7 @@ export function AgentExplorer() {
                           'relative z-10 grid h-9 w-9 shrink-0 place-items-center border transition-all duration-500',
                           'mc:rounded-[3px] ws:rounded-full',
                           active
-                            ? 'border-k bg-k text-bg mc:shadow-[0_0_22px_-2px_rgb(var(--k)/0.8)] ws:text-white'
+                            ? 'border-k bg-k text-bg ws:text-white'
                             : 'border-k/40 bg-panel text-k ws:border-transparent ws:bg-k/10'
                         )}
                       >

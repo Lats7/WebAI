@@ -64,7 +64,7 @@ export function Body() {
 
       <h2>3. Scope it to the job</h2>
       <p>
-        An agent that handles invoices needs the accounts inbox, not every mailbox. One that updates leads needs
+        An agent that answers enquiries needs the support inbox, not every mailbox. One that updates leads needs
         those records in the CRM, not the whole database. Narrow scopes take longer to set up and save you the
         day it matters.
       </p>
@@ -114,29 +114,29 @@ export function Body() {
 
       <h2>A worked example</h2>
       <p>
-        Take an agent that handles supplier invoices. This is an illustration of the difference, not a
+        Take an agent that answers customer enquiries. This is an illustration of the difference, not a
         specification.
       </p>
       <p>
         <strong>The quick build.</strong> It signs in as the office manager. It can read every mailbox she can,
-        open every file she can, and do anything she can in the accounting system, including approving and paying
-        bills. If an email tricks it, the attacker has the office manager&rsquo;s access. Afterwards the log
-        shows that the office manager did it.
+        open every file she can, and do anything she can in the CRM, including exporting every customer record
+        and emailing anyone. If a message tricks it, the attacker has the office manager&rsquo;s access.
+        Afterwards the log shows that the office manager did it.
       </p>
       <p>
         <strong>The careful build.</strong>
       </p>
       <ul>
         <li>It has its own account, named so anyone can tell what it is.</li>
-        <li>It can read one mailbox, the accounts inbox, and nothing else in email.</li>
-        <li>In the accounting system it can create a draft bill. It cannot approve or pay one.</li>
-        <li>A named person approves each bill. The agent has already matched it to the purchase order, so that takes seconds.</li>
-        <li>It can send email only to addresses inside the business.</li>
+        <li>It can read one mailbox, the support inbox, and nothing else in email.</li>
+        <li>In the CRM it can look up the customer who wrote in. It cannot export or search across customers.</li>
+        <li>It drafts a reply. A named person approves anything that promises a refund, a price, or a date.</li>
+        <li>It can reply only to the person who sent the enquiry.</li>
         <li>Every action is written to a log the agent cannot change.</li>
         <li>Two people know how to disable the account, and one of them has tried it.</li>
       </ul>
       <p>
-        If the same email tricks the careful build, the worst outcome is a strange draft bill that a person
+        If the same message tricks the careful build, the worst outcome is a strange draft reply that a person
         declines. The work the agent saves is almost the same. The size of the mistake it can make is not.
       </p>
 

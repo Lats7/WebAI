@@ -107,12 +107,7 @@ export function AgentConsole() {
             <span className="h-2.5 w-2.5 rounded-full bg-warn/70" />
             <span className="h-2.5 w-2.5 rounded-full bg-ok/70" />
           </span>
-          <p className="label truncate text-fg-2">
-            <span className="mc-only">
-              Ops console <span className="text-fg-3">{'//'}</span> <span className="text-accent">{run.id}</span>
-            </span>
-            <span className="ws-only font-medium text-fg">Agent runs</span>
-          </p>
+          <p className="label truncate font-medium text-fg">Agent runs</p>
         </div>
         <div className="flex shrink-0 items-center gap-2.5">
           <span className="chip chip-k" data-kind="trigger">

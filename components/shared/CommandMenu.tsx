@@ -9,11 +9,11 @@ import {
   Hash,
   Linkedin,
   Mail,
-  PanelsTopLeft,
+  Moon,
   Phone,
-  Radar,
   Search,
   Star,
+  Sun,
   type LucideIcon,
 } from 'lucide-react';
 import { COMMAND_MENU_OPEN_EVENT, takePendingOpen } from '@/lib/commandMenu';
@@ -111,9 +111,9 @@ export function CommandMenu() {
       {
         id: 'style',
         group: 'Style',
-        label: other === 'workspace' ? 'Switch to Workspace' : 'Switch to Mission Control',
+        label: other === 'workspace' ? 'Switch to the light style' : 'Switch to the dark style',
         keywords: 'theme look dark light mode style',
-        Icon: other === 'workspace' ? PanelsTopLeft : Radar,
+        Icon: other === 'workspace' ? Sun : Moon,
         run: () => setTheme(other),
       },
     ];
@@ -222,10 +222,7 @@ export function CommandMenu() {
             className="card bracketed mx-auto w-full max-w-xl overflow-hidden shadow-pop mc:bg-panel ws:bg-panel"
           >
             <div className="flex items-center gap-3 border-b border-edge px-4">
-              <span className="mc-only font-mono text-sm text-accent" aria-hidden="true">
-                &gt;
-              </span>
-              <Search size={16} className="ws-only shrink-0 text-fg-3" aria-hidden="true" />
+              <Search size={16} className="shrink-0 text-fg-3" aria-hidden="true" />
               <input
                 ref={inputRef}
                 value={query}
@@ -241,7 +238,7 @@ export function CommandMenu() {
                 placeholder="Jump to a page or run a command"
                 autoComplete="off"
                 spellCheck={false}
-                className="h-14 min-w-0 flex-1 bg-transparent text-base text-fg outline-none placeholder:text-fg-3 mc:font-mono mc:text-sm"
+                className="h-14 min-w-0 flex-1 bg-transparent text-base text-fg outline-none placeholder:text-fg-3"
               />
               <kbd className="kbd">Esc</kbd>
             </div>

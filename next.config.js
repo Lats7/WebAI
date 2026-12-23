@@ -46,7 +46,15 @@ const nextConfig = {
     return [{ source: '/:path*', headers: securityHeaders }];
   },
   async redirects() {
-    if (!isHolding()) return [];
+    // The AI implementation page used to live at this address.
+    const moved = [
+      {
+        source: '/services/ai-agents-automation',
+        destination: '/services/ai-implementation-support',
+        permanent: true,
+      },
+    ];
+    if (!isHolding()) return moved;
     // While the holding page is on, every address except the home page, the
     // site's own files, and the files robots and security researchers look
     // for sends the visitor to the home page. Temporary, so nothing is remembered.

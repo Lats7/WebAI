@@ -70,7 +70,7 @@ export function Contact() {
   return (
     <Section id="contact">
       <SectionHeader
-        code="08"
+        code="07"
         eyebrow="Contact"
         title={
           <>

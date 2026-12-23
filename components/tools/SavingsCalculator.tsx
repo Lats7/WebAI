@@ -78,7 +78,7 @@ export function SavingsCalculator() {
                 value={task}
                 maxLength={120}
                 onChange={(event) => setTask(event.target.value)}
-                placeholder="For example, entering supplier invoices"
+                placeholder="For example, entering new customer details"
                 autoComplete="off"
                 className="field"
               />
@@ -213,7 +213,7 @@ export function SavingsCalculator() {
         <ContactForm
           key={message}
           source="savings-calculator"
-          defaultInterest="Automation"
+          defaultInterest="AI implementation"
           defaultMessage={message}
           title="Send estimate with a brief"
           className="mt-7"

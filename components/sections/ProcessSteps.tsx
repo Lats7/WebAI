@@ -16,7 +16,7 @@ export function ProcessSteps() {
       <motion.span
         aria-hidden="true"
         style={{ scaleX: progress }}
-        className="absolute inset-x-0 -top-px z-10 h-px origin-left bg-accent mc:shadow-[0_0_14px_rgb(var(--accent))]"
+        className="absolute inset-x-0 -top-px z-10 h-px origin-left bg-accent"
       />
       {PROCESS_STEPS.map((step, index) => (
         <li

@@ -51,7 +51,7 @@ export function Body() {
         result. So estimate the share that is routine.
       </p>
       <p>
-        Count cases, then adjust. If seven invoices in ten follow the standard layout, it is tempting to say 70
+        Count cases, then adjust. If seven enquiries in ten are routine, it is tempting to say 70
         per cent of the time comes back. It will be less, because the odd three take longer than the routine
         seven. Be conservative. If the case still stacks up at half, it is a good case.
       </p>
@@ -97,8 +97,8 @@ export function Body() {
         These numbers are invented to show the method. They are not prices, ours or anyone else&rsquo;s.
       </p>
       <p>
-        Two people each spend five hours a week entering supplier invoices. An hour of their time costs the
-        business $45.
+        Two people each spend five hours a week copying new customer details from web forms into the CRM. An
+        hour of their time costs the business $45.
       </p>
       <ul>
         <li>Hours a year: 5 &times; 2 &times; 48 = 480.</li>
@@ -121,8 +121,8 @@ export function Body() {
           <strong>Fewer errors.</strong> Retyped data goes wrong, and fixing it costs more than entering it did.
         </li>
         <li>
-          <strong>Faster turnaround.</strong> An invoice that goes out the same day tends to be paid sooner. A
-          reply that arrives in minutes can win work that a reply the next morning would not.
+          <strong>Faster turnaround.</strong> A reply that arrives in minutes can win work that a reply the next
+          morning would not.
         </li>
         <li>
           <strong>Cover.</strong> The work still happens when the person who normally does it is on leave.

@@ -8,8 +8,9 @@ export type Theme = 'mission' | 'workspace';
 export const THEME_KEY = 'webai-theme';
 
 export const THEME_META: Record<Theme, { label: string; short: string; themeColor: string }> = {
-  mission: { label: 'Mission Control', short: 'Mission', themeColor: '#05080d' },
-  workspace: { label: 'Workspace', short: 'Workspace', themeColor: '#f6f5f1' },
+  // The keys are internal names used across the styles. Visitors see the labels.
+  mission: { label: 'Dark', short: 'Dark', themeColor: '#05080d' },
+  workspace: { label: 'Light', short: 'Light', themeColor: '#f6f5f1' },
 };
 
 /**
